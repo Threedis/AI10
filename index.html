@@ -388,7 +388,7 @@
         <div class="step-num">1</div>
         <div class="step-body">
           <div class="step-title">Drop the Salary Register</div>
-          <div class="step-desc">Drag in this month's Salary Register below, and the Variance file too if the project keeps one — it supplies the OT/LWP detail the reconciliation needs.</div>
+          <div class="step-desc">Drag in this month's Salary Register below. OT, LWP, incentive and paid days are read straight from the register.</div>
         </div>
       </div>
       <div class="how-to-step">
@@ -402,7 +402,7 @@
         <div class="step-num">3</div>
         <div class="step-body">
           <div class="step-title">Click "Compute baseline"</div>
-          <div class="step-desc">The button lights up once both boxes on the left turn green — both files have loaded.</div>
+          <div class="step-desc">The button lights up once the Salary Register box turns green — the file has loaded.</div>
         </div>
       </div>
       <div class="how-to-step">
@@ -431,7 +431,7 @@
 
   <div class="grid-top">
     <div class="card">
-      <h2>1 · Drop the files</h2>
+      <h2>1 · Drop the Salary Register</h2>
       <div class="drops">
         <label class="drop" id="dropRegister" tabindex="0">
           <div class="ico">📄</div>
@@ -442,21 +442,8 @@
           <div class="status" id="statusRegister">.xlsx</div>
           <input type="file" id="inputRegister" accept=".xlsx,.xls" />
         </label>
-        <label class="drop" id="dropVariance" tabindex="0">
-          <div class="ico">📊</div>
-          <div class="body">
-            <div class="label">Variance File</div>
-            <div class="file" id="fileVarianceName">No file selected</div>
-          </div>
-          <div class="status" id="statusVariance">.xlsx</div>
-          <input type="file" id="inputVariance" accept=".xlsx,.xls" />
-        </label>
       </div>
-      <div class="hint">Files are parsed locally with no upload — safe for payroll data. A variance file protected with a password will ask for it below.</div>
-      <div class="field" id="pwField" style="display:none; margin-top:12px;">
-        <label for="pwInput">Variance file password</label>
-        <input id="pwInput" type="password" placeholder="Enter password and re-drop the file" />
-      </div>
+      <div class="hint">Files are parsed locally with no upload — safe for payroll data. </div>
 
       <div class="divider"></div>
       <div class="embed-note">
@@ -465,7 +452,7 @@
       </div>
       <div class="embed-note">
         <span class="embed-note-dot"></span>
-        Central CLC, Tamil Nadu &amp; Haryana wage notifications, Professional Tax, and LWF tables are embedded for offline lookup
+        Central CLC (updated to the 01.10.2026 VDA order), Tamil Nadu &amp; Haryana wage notifications, Professional Tax, and LWF tables are embedded for offline lookup
       </div>
       <details class="ref-details">
         <summary>View embedded statutory reference tables</summary>
@@ -502,8 +489,9 @@
         </div>
       </div>
 
+      <p class="pf-rule-note" style="font-size:12px;color:var(--ink-soft);margin:12px 0 0;line-height:1.5;"><strong>PF (revised, per Government guideline):</strong> if Basic(Th) + VDA(Th) &gt; ₹25,000 then PF = (25,000 × 12%) ÷ Sal Cal Days × Pay Days, else PF = ((Basic(Th) + VDA(Th)) × 12%) ÷ Sal Cal Days × Pay Days, rounded to the nearest rupee. Basic(Th), VDA(Th), Sal Cal Days and Pay Days are read from the salary register; the flat PF field is used only if the register has no Basic(Th)/VDA(Th) columns.</p>
       <div class="setup-grid" style="margin-top:14px;">
-        <div class="field"><label>PF per employee (₹)</label><input id="cfgPF" type="number" value="1800" /></div>
+        <div class="field"><label>PF per employee (₹) — fallback only</label><input id="cfgPF" type="number" value="3000" title="Used only when the salary register has no BASIC (Th) / VDA (Th) columns" /></div>
         <div class="field"><label>Ptax per employee (₹)</label><input id="cfgPtax" type="number" value="30" /></div>
         <div class="field"><label>LWF per employee (₹)</label><input id="cfgLWF" type="number" value="50" /></div>
         <div class="field">
@@ -550,15 +538,9 @@
       </div>
     </div>
 
-    <div id="remarksCard" class="card" style="display:none; margin-top:14px;">
-      <div style="font-weight:700; margin-bottom:6px;">Variance file remarks (for reference)</div>
-      <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">These are the free-text notes from the variance file, shown as-is — read them yourself to work out each employee's Incentive / OT / Maintenance OT / LWP / roster split, then add the matching line item below. Amounts aren't auto-derived from this text.</div>
-      <div id="remarksList" style="font-size:13px; line-height:1.6;"></div>
-    </div>
-
     <div class="card" style="margin-top:14px;">
       <div style="font-weight:700; margin-bottom:6px;">Add a reconciliation line item</div>
-      <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">Use this for anything the variance file's remarks describe but the tool can't auto-detect — e.g. "5 OT Payable = 26,208/26 × 5" or "4,000 Incentive as per Contract".</div>
+      <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">Use this for anything the register alone can't explain (approved incentive, arrears, advance recovery, etc.) — e.g. "5 OT Payable = 26,208/26 × 5" or "4,000 Incentive as per Contract".</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
         <div style="flex:2; min-width:220px;"><label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Label</label>
           <input type="text" id="manualReconLabel" placeholder="e.g. 5 OT Payable = 26,208/26 × 5" style="width:100%; box-sizing:border-box; padding:8px; border:1px solid var(--border); border-radius:6px;"></div>
@@ -643,7 +625,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     toast._h = setTimeout(() => t.classList.remove('show'), 4200);
   }
 
-  const state = { registerWB: null, registerRows: null, varianceWB: null, varianceRows: null, varianceHeader: null };
+  const state = { registerWB: null, registerRows: null };
   // Manually-entered reconciliation line items (label + gross + net), added via the
   // "Add a reconciliation line item" control. In-memory only for this session/page load.
   const manualReconItems = [];
@@ -815,6 +797,31 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       "Semi Skilled": 16900,
       "Skilled": 20306,
       "Highly Skilled": 23868
+    }
+  },
+  {
+    "period": "Oct 2026 \u2013 Mar 2027",
+    "source": "CLC VDA order w.e.f. 01.10.2026 (CPI-IW 431.42) \u2014 Construction/Maintenance of Roads, Runways, Buildings; per-day rate \u00d7 26",
+    "perDay": { "A": { "Unskilled": 840, "Semi Skilled": 933, "Skilled": 1024, "Highly Skilled": 1111 },
+                "B": { "Unskilled": 704, "Semi Skilled": 794, "Skilled": 933, "Highly Skilled": 1024 },
+                "C": { "Unskilled": 565, "Semi Skilled": 661, "Skilled": 794, "Highly Skilled": 933 } },
+    "A": {
+      "Unskilled": 21840,
+      "Semi Skilled": 24258,
+      "Skilled": 26624,
+      "Highly Skilled": 28886
+    },
+    "B": {
+      "Unskilled": 18304,
+      "Semi Skilled": 20644,
+      "Skilled": 24258,
+      "Highly Skilled": 26624
+    },
+    "C": {
+      "Unskilled": 14690,
+      "Semi Skilled": 17186,
+      "Skilled": 20644,
+      "Highly Skilled": 24258
     }
   }
 ];
@@ -1538,17 +1545,22 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   // Master Manpower.xlsx (which only carries contracted headcount), so they're kept
   // here and merged onto whatever project list the master file supplies. Add an
   // entry here whenever a brand-new project's statutory figures become known.
+  // Updated 29-Nov-2026: Central CLC category rates moved forward one period — "prev" is now
+  // the 01.04.2026 rate and "curr" the 01.10.2026 rate (VDA order w.e.f. 01.10.2026, per-day
+  // × 26). State-notified rates (Tamil Nadu etc.) and personal fair wages are unchanged.
+  // Default PF is now ₹3,000 (12% of the ₹25,000 ceiling) from Oct-2026; actual PF per
+  // employee follows computePF() when the register has Basic(Th)/VDA(Th).
   const RATE_DEFAULTS = {
     'PBB Mihan Nagpur': {
       matchTokens: ['mihan', 'nagpur'],
       locationLabel: 'Nagpur (Area "A")',
-      rates: { // per-category, Apr 2025 -> Apr 2026 CLC/MW notification
-        'Highly Skilled': { prev: 27690, curr: 28444 },
-        'Skilled': { prev: 25506, curr: 26208 },
-        'Semi Skilled': { prev: 23218, curr: 23868 },
-        'Unskilled': { prev: 20930, curr: 21502 },
+      rates: { // per-category, Apr 2026 -> Oct 2026 CLC/MW notification
+        'Highly Skilled': { prev: 28444, curr: 28886 },
+        'Skilled': { prev: 26208, curr: 26624 },
+        'Semi Skilled': { prev: 23868, curr: 24258 },
+        'Unskilled': { prev: 21502, curr: 21840 },
       },
-      pf: 1800, ptax: 200, lwf: 0, // Maharashtra: LWF is half-yearly, not a monthly line here by default
+      pf: 3000, ptax: 200, lwf: 0, // Maharashtra: LWF is half-yearly, not a monthly line here by default
       registerDeductsLWF: false,
       // Maharashtra Labour Welfare Fund Act, 1953: employee share ₹25 (₹6 for Chhattisgarh/
       // Odisha-style small states — Maharashtra's own current employee share is ₹25),
@@ -1559,12 +1571,12 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       matchTokens: ['bhs calicut', 'calicut', 'kozhikode'],
       locationLabel: 'Calicut / Kozhikode (Area "B")',
       rates: { // per-category, Oct 2025 -> Apr 2026 CLC notification
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
-      pf: 1800, ptax: 30, lwf: 50, // Kerala: PTax is half-yearly (see ptaxRule), LWF is monthly
+      pf: 3000, ptax: 30, lwf: 50, // Kerala: PTax is half-yearly (see ptaxRule), LWF is monthly
       registerDeductsLWF: true,
       // Kerala Shops and Commercial Establishments Workers Welfare Fund Act, 2006: ₹50/month
       // employee share, every month, all employees (no designation exclusion) — confirmed
@@ -1590,13 +1602,13 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       matchTokens: ['itc jammu', 'jammu'],
       locationLabel: 'Jammu (Area "B")',
       rates: { // per-category, Central Govt CLC Area B, Oct 2025 -> Apr 2026 notification
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // J&K levies no Professional Tax and has no LWF act — both stay 0.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
       lwfRule: { type: 'monthly', employeeAmount: 0 },
     },
@@ -1604,15 +1616,15 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       matchTokens: ['o&m surat', 'surat'],
       locationLabel: 'Surat (Area "B")',
       rates: { // per-category, Central Govt CLC Area B, Oct 2025 -> Apr 2026 notification
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // Gujarat: top Ptax slab (12000 & above) = 200/month. LWF is half-yearly
       // (Jun & Dec, Rs.6/employee) rather than a monthly line, so it's kept at
       // 0 here by default the same way Maharashtra's half-yearly LWF is.
-      pf: 1800, ptax: 200, lwf: 0,
+      pf: 3000, ptax: 200, lwf: 0,
       registerDeductsLWF: false,
       // Gujarat Labour Welfare Fund Act, 1953: ₹6/employee, half-yearly (June & December).
       lwfRule: { type: 'biannual', employeeAmount: 6, months: [6, 12], minGross: 0 },
@@ -1624,10 +1636,10 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         // same Area "B" table as BHS ITC Jammu / BHS O&M Surat / BHS Calicut, confirmed
         // against Aug-2026 Salary Register + variance "Calculation Sheet" (Supervisor
         // 26,208 / Technician 23,868 / Helper 18,018 match exactly).
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // Punjab: no LWF-equivalent employee deduction seen in the register except a flat
       // ₹5/month line under "LWF" for every employee — treated here as a plain monthly
@@ -1635,7 +1647,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // deducted for exactly one employee (the Supervisor) and ₹0 for the other nine —
       // not a clean slab, so it's left as a per-employee anomaly to confirm with payroll
       // rather than baked in as a rule (add it as a manual reconciliation line item).
-      pf: 1800, ptax: 0, lwf: 5,
+      pf: 3000, ptax: 0, lwf: 5,
       registerDeductsLWF: true,
       lwfRule: { type: 'monthly', employeeAmount: 5 },
     },
@@ -1652,9 +1664,9 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         // period figure was available from a single month's register (no variance file this
         // time), so Previous is left equal to Current until an earlier month's register or a
         // variance file supplies the real one.
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
         'Unskilled': { prev: 16927, curr: 16927 },
       },
       // Bihar has no state Labour Welfare Fund Act, and the Aug-2026 register shows ₹0
@@ -1662,7 +1674,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // ₹53,699) — kept flat at 0 rather than guessing a slab; any future month where the
       // register actually deducts either will be caught and named automatically by the
       // Statutory deduction variance check.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     'PBB Chennai': {
@@ -1685,7 +1697,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // Tamil Nadu has no state LWF Act, and the register shows ₹0 Ptax for every employee
       // this month — kept flat at 0; a real deduction in a future month gets caught and
       // named automatically by the Statutory deduction variance check.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     'BHS Rajkot': {
@@ -1695,16 +1707,16 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // exactly against the Aug-2026 register (Supervisor 26,208 / Technician 23,868 /
       // Helper 18,018).
       rates: {
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // Gujarat: ₹200/month Ptax for every employee this month (confirmed across all 14
       // rows), and LWF follows the same Gujarat Labour Welfare Fund Act rule already
       // established for BHS O&M Surat — ₹6/employee, half-yearly in June & December only —
       // which correctly predicts ₹0 for this Aug-2026 register.
-      pf: 1800, ptax: 200, lwf: 0,
+      pf: 3000, ptax: 200, lwf: 0,
       registerDeductsLWF: false,
       lwfRule: { type: 'biannual', employeeAmount: 6, months: [6, 12], minGross: 0 },
     },
@@ -1716,15 +1728,15 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // BHS-R001's own stacked HRA on top) and Sr. Technician-O&M both land on 26,208, the
       // Highly Skilled rate.
       rates: {
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // Chhattisgarh: register shows ₹0 Ptax/LWF for both employees this month regardless of
       // gross — kept flat at 0; a real deduction in a future month gets caught and named
       // automatically by the Statutory deduction variance check.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     'BHS Bhubaneswar': {
@@ -1737,15 +1749,15 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // the Aug-2026 register: Engineer 26,208 (Highly Skilled), Technician 23,868
       // (Skilled), Helper 18,018 (Unskilled).
       rates: {
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // Odisha: register shows ₹0 Ptax/LWF for every employee this month regardless of
       // gross — kept flat at 0; a real deduction in a future month gets caught and named
       // automatically by the Statutory deduction variance check.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     'BHS O&M Pune': {
@@ -1760,16 +1772,16 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // (827/day Unskilled, 1,008/day Skilled, 1,094/day Highly Skilled) — the tool's
       // generic roster mechanism explains that, not a separate rate.
       rates: {
-        'Highly Skilled': { prev: 27690, curr: 28444 },
-        'Skilled': { prev: 25506, curr: 26208 },
-        'Semi Skilled': { prev: 23218, curr: 23868 },
-        'Unskilled': { prev: 20930, curr: 21502 },
+        'Highly Skilled': { prev: 28444, curr: 28886 },
+        'Skilled': { prev: 26208, curr: 26624 },
+        'Semi Skilled': { prev: 23868, curr: 24258 },
+        'Unskilled': { prev: 21502, curr: 21840 },
       },
       // Maharashtra: PF ₹1,800 and Ptax ₹200 flat every month (matches Nagpur); LWF is
       // half-yearly, not a monthly line — two low-gross partial-month joiners show ₹175
       // Ptax instead of ₹200 this month, which the Statutory deduction variance check
       // will name automatically rather than being hardcoded here.
-      pf: 1800, ptax: 200, lwf: 0,
+      pf: 3000, ptax: 200, lwf: 0,
       registerDeductsLWF: false,
       lwfRule: { type: 'biannual', employeeAmount: 25, months: [6, 12], minGross: 3000 },
     },
@@ -1795,13 +1807,13 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         // Mangalore and Goa both land exactly on the same Central CLC Area "B" table used
         // across the other BHS/PBB projects (Skilled 23,868 / Highly Skilled 26,208), so
         // reused here rather than invented.
-        'mangalore': { 'Highly Skilled': { prev: 25506, curr: 26208 }, 'Skilled': { prev: 23218, curr: 23868 }, 'Semi Skilled': { prev: 19760, curr: 20306 }, 'Unskilled': { prev: 17524, curr: 18018 } },
-        'goa': { 'Highly Skilled': { prev: 25506, curr: 26208 }, 'Skilled': { prev: 23218, curr: 23868 }, 'Semi Skilled': { prev: 19760, curr: 20306 }, 'Unskilled': { prev: 17524, curr: 18018 } },
+        'mangalore': { 'Highly Skilled': { prev: 26208, curr: 26624 }, 'Skilled': { prev: 23868, curr: 24258 }, 'Semi Skilled': { prev: 20306, curr: 20644 }, 'Unskilled': { prev: 18018, curr: 18304 } },
+        'goa': { 'Highly Skilled': { prev: 26208, curr: 26624 }, 'Skilled': { prev: 23868, curr: 24258 }, 'Semi Skilled': { prev: 20306, curr: 20644 }, 'Unskilled': { prev: 18018, curr: 18304 } },
       },
       // Every branch shows ₹0 Ptax/LWF this month and PF flat ₹1,800 (prorated for LOP,
       // e.g. CALCOP003) — a real deduction in a future month gets caught and named
       // automatically by the Statutory deduction variance check.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     '18 PBB': {
@@ -1823,7 +1835,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // LOP/partial-month joiners, e.g. Adaikkan, Jeevaraj Sebastian, M. Rajamuni) — a real
       // deduction in a future month gets caught and named automatically by the Statutory
       // deduction variance check.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     '21 PBB': {
@@ -1840,17 +1852,17 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       matchTokens: ['21 pbb', 'pbb 21'],
       locationLabel: 'Bhopal / Indore / Khajuraho (MP), Gaya (Bihar), Raipur (CG), Bhubaneswar (Odisha) — multi-branch',
       rates: {
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // PF flat ₹1,800 everywhere. Ptax varies by state and isn't modeled here (Madhya
       // Pradesh's Bhopal/Indore/Khajuraho show ₹125-₹167 this month, matching MP's own
       // gross-based PT slab, while Bihar/Chhattisgarh/Odisha show ₹0) — kept at 0 and left
       // to the Statutory deduction variance check to name each month rather than hardcoding
       // a state-keyed rule off three single-employee data points.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     '38 PBB': {
@@ -1860,15 +1872,15 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       matchTokens: ['38 pbb', 'pbb 38', '38pbb operations'],
       locationLabel: 'Jodhpur (Rajasthan) / Patna (Bihar) — multi-branch',
       rates: {
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       // PF flat ₹1,800 (prorated for LOP throughout); Ptax/LWF both ₹0 for every employee
       // this month in both Rajasthan and Bihar — a real deduction in a future month gets
       // caught and named automatically by the Statutory deduction variance check.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
     '60 PBB': {
@@ -1889,21 +1901,21 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       matchTokens: ['60 pbb', 'pbb 60', 'aicmc'],
       locationLabel: 'Chennai / Calicut / Goa / Kolkata / Srinagar / Udaipur / Vizag — multi-branch',
       rates: {
-        'Highly Skilled': { prev: 25506, curr: 26208 },
-        'Skilled': { prev: 23218, curr: 23868 },
-        'Semi Skilled': { prev: 19760, curr: 20306 },
-        'Unskilled': { prev: 17524, curr: 18018 },
+        'Highly Skilled': { prev: 26208, curr: 26624 },
+        'Skilled': { prev: 23868, curr: 24258 },
+        'Semi Skilled': { prev: 20306, curr: 20644 },
+        'Unskilled': { prev: 18018, curr: 18304 },
       },
       ratesByBranch: {
         'chennai': { 'Highly Skilled': { prev: 0, curr: 0 }, 'Skilled': { prev: 33444, curr: 33444 }, 'Semi Skilled': { prev: 0, curr: 0 }, 'Unskilled': { prev: 31569, curr: 31569 } },
-        'kolkata': { 'Highly Skilled': { prev: 27690, curr: 28444 }, 'Skilled': { prev: 25506, curr: 26208 }, 'Semi Skilled': { prev: 23218, curr: 23868 }, 'Unskilled': { prev: 20930, curr: 21502 } },
+        'kolkata': { 'Highly Skilled': { prev: 28444, curr: 28886 }, 'Skilled': { prev: 26208, curr: 26624 }, 'Semi Skilled': { prev: 23868, curr: 24258 }, 'Unskilled': { prev: 21502, curr: 21840 } },
       },
       // PF flat ₹1,800 (prorated for LOP/partial months throughout — most rows here are
       // partial-month joiners). Ptax/LWF vary by state (Kerala's Calicut branch already
       // shows its real ₹50/month LWF in this file) but aren't modeled per-branch here — a
       // real deduction gets caught and named automatically by the Statutory deduction
       // variance check instead of being hardcoded off one branch's data.
-      pf: 1800, ptax: 0, lwf: 0,
+      pf: 3000, ptax: 0, lwf: 0,
       registerDeductsLWF: false,
     },
   };
@@ -2144,7 +2156,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         },
         rates: rd.rates || {},
         ratesByBranch: rd.ratesByBranch || null,
-        pf: rd.pf ?? 1800,
+        pf: rd.pf ?? 3000,
         ptax: rd.ptax ?? 0,
         lwf: rd.lwf ?? 0,
         registerDeductsLWF: rd.registerDeductsLWF ?? false,
@@ -2282,18 +2294,30 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     const esc = (s) => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     let html = '';
 
-    // Central Govt CLC — latest period, all 3 areas
+    // Central Govt CLC — current period (with previous period and % change), all 3 areas
     const clc = CLC_CENTRAL_MW[CLC_CENTRAL_MW.length - 1];
-    html += `<div class="ref-block"><h4>Central Govt CLC — ${esc(clc.period)} (₹/month)</h4>
+    const clcPrev = CLC_CENTRAL_MW[CLC_CENTRAL_MW.length - 2];
+    const pct = (a, b) => (a ? (((b - a) / a) * 100).toFixed(1) + '%' : '');
+    const cell = (area, cat) => `<td>${money(clc[area][cat])}${clc.perDay ? `<div style="font-size:10.5px;color:var(--ink-soft)">₹${money(clc.perDay[area][cat])}/day</div>` : ''}</td>`;
+    html += `<div class="ref-block"><h4>Central Govt CLC — ${esc(clc.period)} (₹/month) · current</h4>
       <div class="ref-table-wrap"><table class="ref-table">
         <thead><tr><th>Category</th><th>Area A</th><th>Area B</th><th>Area C</th></tr></thead>
-        <tbody>${CATEGORIES.map(cat => `<tr><td>${esc(cat)}</td><td>${money(clc.A[cat])}</td><td>${money(clc.B[cat])}</td><td>${money(clc.C[cat])}</td></tr>`).join('')}</tbody>
-      </table></div></div>`;
+        <tbody>${CATEGORIES.map(cat => `<tr><td>${esc(cat)}</td>${cell('A', cat)}${cell('B', cat)}${cell('C', cat)}</tr>`).join('')}</tbody>
+      </table></div>
+      ${clc.source ? `<p style="font-size:11px;color:var(--ink-soft);margin-top:6px;">${esc(clc.source)}</p>` : ''}</div>`;
+    if (clcPrev) {
+      html += `<div class="ref-block"><h4>Central Govt CLC — ${esc(clcPrev.period)} (₹/month) · previous, with change to current</h4>
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th>Category</th><th>Area A</th><th>Area B</th><th>Area C</th></tr></thead>
+          <tbody>${CATEGORIES.map(cat => `<tr><td>${esc(cat)}</td>${['A', 'B', 'C'].map(ar =>
+            `<td>${money(clcPrev[ar][cat])}<div style="font-size:10.5px;color:var(--ink-soft)">+${money(clc[ar][cat] - clcPrev[ar][cat])} (${pct(clcPrev[ar][cat], clc[ar][cat])})</div></td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div></div>`;
+    }
 
     // Tamil Nadu — latest period, all 3 zones
     const tnZoneNames = { A: 'Chennai / Tuticorin / Coimbatore', B: 'Salem / Trichy', C: 'Madurai' };
     const tnLatest = { A: TN_MW.A[TN_MW.A.length - 1], B: TN_MW.B[TN_MW.B.length - 1], C: TN_MW.C[TN_MW.C.length - 1] };
-    html += `<div class="ref-block"><h4>Tamil Nadu — ${esc(tnLatest.A.date)} (₹/month gross)</h4>
+    html += `<div class="ref-block"><h4>Tamil Nadu — ${esc(tnLatest.A.date)} (₹/month gross) · still current on 01.10.2026</h4>
       <div class="ref-table-wrap"><table class="ref-table">
         <thead><tr><th>Category</th><th>${esc(tnZoneNames.A)}</th><th>${esc(tnZoneNames.B)}</th><th>${esc(tnZoneNames.C)}</th></tr></thead>
         <tbody>${CATEGORIES.map(cat => `<tr><td>${esc(cat)}</td><td>${money(tnLatest.A[cat])}</td><td>${money(tnLatest.B[cat])}</td><td>${money(tnLatest.C[cat])}</td></tr>`).join('')}</tbody>
@@ -2360,7 +2384,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   // data (formatting applied to whole columns/rows, a stray cell touched way out at
   // column ZZ, a huge pasted-then-cleared block, etc.). Parsing that whole bloated
   // range can freeze the browser tab for a long time even on an otherwise small file.
-  // Cap it — real salary registers/variance files are at most a few hundred rows.
+  // Cap it — real salary registers are at most a few hundred rows.
   const SHEET_MAX_ROWS = 3000;
   const SHEET_MAX_COLS = 150;
 
@@ -2456,7 +2480,11 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // and the actual incentive paid ("PERF INCEN", not the "(Th)" budgeted one).
       stdGrossTh: colIndexContains(header, 'Total Earning(Th)'),
       salCalDays: colIndexContains(header, 'Sal Cal Days'),
+      // Theoretical (full-month) Basic and VDA — inputs to the revised PF rule (see computePF).
+      basicTh: colIndexContains(header, 'BASIC (Th)'),
+      vdaTh: colIndexContains(header, 'VDA (Th)'),
       otDays: colIndexContains(header, 'NO OF H/D'),
+      nhDays: colIndexContains(header, 'NO OF NH'), // national-holiday OT days (e.g. 2-Oct), paid on minimum wages
       lwpDays: colIndexContains(header, 'LOP AVAILED'),
       perfIncen: colIndexContainsNot(header, 'PERF INCEN', '(th)'),
       // Actual statutory deductions as the register itself applied them this month — used
@@ -2496,7 +2524,10 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         division: idx.division >= 0 ? r[idx.division] : '',
         stdGrossTh: idx.stdGrossTh >= 0 ? (Number(r[idx.stdGrossTh]) || 0) : 0,
         salCalDays: idx.salCalDays >= 0 ? (Number(r[idx.salCalDays]) || 0) : 0,
+        basicTh: idx.basicTh >= 0 ? (Number(r[idx.basicTh]) || 0) : null,
+        vdaTh: idx.vdaTh >= 0 ? (Number(r[idx.vdaTh]) || 0) : null,
         otDays: idx.otDays >= 0 ? (Number(r[idx.otDays]) || 0) : 0,
+        nhDays: idx.nhDays >= 0 ? (Number(r[idx.nhDays]) || 0) : 0,
         lwpDays: idx.lwpDays >= 0 ? (Number(r[idx.lwpDays]) || 0) : 0,
         perfIncen: idx.perfIncen >= 0 ? (Number(r[idx.perfIncen]) || 0) : 0,
         actualPF: idx.actualPF >= 0 ? (Number(r[idx.actualPF]) || 0) : null,
@@ -2544,92 +2575,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       if (score > bestScore) { bestScore = score; best = name; }
     });
     return best;
-  }
-
-  // Finds each named variance component's own column, so Incentive / OT / Maintenance OT /
-  // LWP / Extra days (roster) each get pulled out and shown as their own reconciliation line
-  // instead of one lumped figure. Matching is by header keyword, so it adapts to whatever a
-  // richer variance file calls its columns — a component simply reads as "not found" if this
-  // file has no dedicated column for it. Maintenance OT is matched before plain OT so it
-  // isn't swallowed by the broader "ot" pattern; an OT hours/days column (if present) is
-  // captured too so the reconciliation line can show "hours × rate" rather than a bare amount.
-  function findVarianceColumns(header) {
-    const test = (re) => header.findIndex(c => typeof c === 'string' && re.test(c));
-    const maintenanceOT = test(/maintenance/i);
-    const otHours = test(/o\.?\s?t\.?\s*(hours|hrs|days)/i);
-    const otRate = test(/o\.?\s?t\.?\s*rate/i);
-    const ot = header.findIndex((c, ci) => ci !== maintenanceOT && ci !== otHours && ci !== otRate
-      && typeof c === 'string' && (/\bo\.?\s?t\.?\b/i.test(c) || /overtime/i.test(c))
-      && !/maintenance/i.test(c) && !/(rate|hour|hrs|days?)/i.test(c));
-    const incentive = test(/incentive/i);
-    const lwp = test(/lwp|loss\s*of\s*pay/i);
-    const roster = test(/roster|extra\s*(man\s*)?day/i);
-    return { maintenanceOT, ot, otHours, otRate, incentive, lwp, roster };
-  }
-
-  // Finds a 2-or-3-column group (e.g. "JUL"/"JUN"/"DIFF") sitting under a merged group label
-  // that contains `keyword`, by locating the label in the row above the header row and then
-  // reading forward from that column until the run of populated header cells ends. Handles
-  // the common Three D variance layout: 'GROSS PAY' / 'INCENTIVE+OT' / 'NETPAY' each span a
-  // JUL / JUN / DIFF triple, with the group label written once in the leftmost of the three.
-  function findGroupCols(groupRow, header, keyword) {
-    let start = -1;
-    for (let c = 0; c < groupRow.length; c++) {
-      if (typeof groupRow[c] === 'string' && groupRow[c].toLowerCase().includes(keyword)) { start = c; break; }
-    }
-    if (start === -1) return null;
-    const cols = [];
-    for (let c = start; c < header.length && cols.length < 3; c++) {
-      if (header[c] !== null && header[c] !== undefined && header[c] !== '') cols.push(c);
-      else if (cols.length > 0) break;
-    }
-    return cols.length ? cols : null;
-  }
-
-  function parseVariance(wb) {
-    const wsName = wb.SheetNames.find(n => n.toLowerCase().includes('varian')) || wb.SheetNames[0];
-    const rows = sheetToRows(wb.Sheets[wsName]);
-    const hIdx = findHeaderRow(rows, 'EMP CODE') !== -1 ? findHeaderRow(rows, 'EMP CODE') : findHeaderRow(rows, 'EMP');
-    if (hIdx === -1) return [];
-    const header = rows[hIdx].map(c => (typeof c === 'string' ? c.trim() : c));
-    const idxCode = colIndexContains(header, 'EMP CODE');
-    const idxName = colIndexContains(header, 'Employee Name');
-    const idx = findVarianceColumns(header);
-    const idxRemarks = colIndexContains(header, 'remark');
-
-    // Deliberately no group-diff heuristic here. Many Three D variance files only carry a
-    // merged "INCENTIVE+OT" (JUL/JUN/DIFF) and "GROSS PAY" (JUL/JUN/DIFF) pair, with the real
-    // Incentive/OT/Maintenance OT/LWP/roster breakdown living only in free-text remarks (e.g.
-    // "9 OT (05 OT AGNST 6 LWP + 4 OT for maintenance) + 4K INCENTIVE"). A regex/column-diff
-    // heuristic over those numbers produced wrong-signed, meaninglessly small figures and
-    // garbled multi-employee remark text when tried. So: only pull a figure here when the file
-    // has an actual named column for it (idx.*); otherwise leave it at 0 and surface that
-    // employee's own Remarks-column text as-is so a human can read it and add the matching
-    // line item by hand via the "Add a reconciliation line item" control.
-    const out = [];
-    for (let i = hIdx + 1; i < rows.length; i++) {
-      const r = rows[i];
-      if (!r || r[idxCode] === null || r[idxCode] === undefined || r[idxCode] === '') continue;
-
-      const incentive = idx.incentive >= 0 ? (Number(r[idx.incentive]) || 0) : 0;
-      const ot = idx.ot >= 0 ? (Number(r[idx.ot]) || 0) : 0;
-      const roster = idx.roster >= 0 ? (Number(r[idx.roster]) || 0) : 0;
-      const lwp = idx.lwp >= 0 ? (Number(r[idx.lwp]) || 0) : 0;
-      const otHours = idx.otHours >= 0 ? (Number(r[idx.otHours]) || 0) : 0;
-      const otRate = idx.otRate >= 0 ? (Number(r[idx.otRate]) || 0) : 0;
-      const maintenanceOT = idx.maintenanceOT >= 0 ? (Number(r[idx.maintenanceOT]) || 0) : 0;
-      const remarks = idxRemarks >= 0 ? String(r[idxRemarks] == null ? '' : r[idxRemarks]).trim() : '';
-
-      out.push({
-        empId: r[idxCode],
-        name: r[idxName],
-        incentive, ot, otHours, otRate, maintenanceOT, lwp, roster,
-        // Legacy combined field, kept so any old code path that still reads it doesn't break.
-        incentiveOT: incentive + ot + maintenanceOT,
-        remarks,
-      });
-    }
-    return out;
   }
 
   // Parses Master Manpower.xlsx's single sheet: Sno, Project, Location, Project Start,
@@ -2682,7 +2627,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     $(statusId).textContent = 'Loaded ✓';
   }
 
-  // A genuine salary register/variance file is rarely more than a couple MB. Anything
+  // A genuine salary register is rarely more than a couple MB. Anything
   // far larger is a red flag for a bloated/corrupted file that could hang the browser
   // during parsing — warn instead of silently attempting it and freezing the tab.
   const FILE_SIZE_WARN_MB = 20;
@@ -2721,28 +2666,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     } catch (err) {
       $('statusRegister').textContent = '.xlsx';
       toast('Salary register: ' + err.message);
-    }
-  });
-
-  wireDrop('dropVariance', 'inputVariance', async (file) => {
-    if (!checkFileSize(file)) return;
-    $('statusVariance').textContent = 'Reading…';
-    try {
-      const pw = $('pwInput').value || undefined;
-      const wb = await readWorkbook(file, pw);
-      state.varianceWB = wb;
-      state.varianceRows = parseVariance(wb);
-      setDropOk('dropVariance', 'fileVarianceName', 'statusVariance', file.name);
-      $('pwField').style.display = 'none';
-      maybeEnable();
-    } catch (err) {
-      $('statusVariance').textContent = '.xlsx';
-      if (String(err.message || err).toLowerCase().includes('password')) {
-        $('pwField').style.display = 'flex';
-        toast('This variance file is password-protected — enter the password and drop it again.');
-      } else {
-        toast('Variance file: ' + (err.message || err));
-      }
     }
   });
 
@@ -2892,7 +2815,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     'BHS-HR08': { project: 'BHS Rajkot', allowances: [
       { label: 'HRA', schedule: [{ from: null, value: 7579 }, { from: '2026-05', value: 13104 }] },
       { label: 'Telephone', value: 500 },
-      { label: 'Project Allowance', schedule: [{ from: null, value: 6413 }, { from: '2026-05', value: 5153 }] },
+      { label: 'Project Allowance', schedule: [{ from: null, value: 6413 }, { from: '2026-05', value: 5153 }, { from: '2026-10', value: 4737 }] }, // Oct-26: fair wage held at 44,965 — HS rate rose to 26,624, so Project Allowance cut to 4,737 (register)
     ] },
     'BHS-HR22': { project: 'BHS Rajkot', allowances: [{ label: 'Perf Incentive', value: 2000 }] },
     // Rijith T's own custom HRA stacked on top of the normal Highly Skilled category rate —
@@ -2924,12 +2847,14 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     'BHS-PUN07': { project: 'BHS O&M Pune', allowances: [
       { label: 'HRA', schedule: [{ from: null, value: 4556 }, { from: '2026-05', value: 5093 }] },
       { label: 'Perf Incentive', value: 5000 },
-      // Telephone/Project Allowance vary by month with no fixed figures supplied — not embedded.
+      { label: 'Telephone', schedule: [{ from: null, value: 0 }, { from: '2026-10', value: 500 }] },
+      { label: 'Project Allowance', schedule: [{ from: null, value: 0 }, { from: '2026-10', value: 4114 }] }, // Oct-26 register: total fair wage 38,593
     ] },
     'BHS-PUN35': { project: 'BHS O&M Pune', allowances: [
       { label: 'HRA', schedule: [{ from: null, value: 9883 }, { from: '2026-05', value: 13253 }] },
       { label: 'Retention', value: 2000 },
-      // Telephone/Project Allowance vary by month with no fixed figures supplied — not embedded.
+      { label: 'Telephone', schedule: [{ from: null, value: 0 }, { from: '2026-10', value: 500 }] },
+      { label: 'Project Allowance', schedule: [{ from: null, value: 0 }, { from: '2026-10', value: 4558 }] }, // Oct-26 register: total fair wage 47,197
     ] },
     'BHSITC-P002': { project: 'BHS O&M Pune', allowances: [{ label: 'Perf Incentive', value: 3649 }] },
     'BHSITC-PUN03': { project: 'BHS O&M Pune', allowances: [
@@ -2983,6 +2908,25 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   // Returns { gross, note } — the statutory-standard Gross Pay to use in the Rates
   // Table for this employee: a Full Fair Wage override if one exists for their Emp ID,
   // else the normal category rate plus any stacked allowance overrides for their Emp ID.
+  // Revised PF rule (Government guideline):
+  //   if Basic(Th) + VDA(Th) > 25,000  → PF = (25,000 × 12%) ÷ Sal Cal Days × Pay Days
+  //   else                             → PF = ((Basic(Th) + VDA(Th)) × 12%) ÷ Sal Cal Days × Pay Days
+  // rounded to the nearest rupee. `fullMonth` = true gives the standard (full-month) PF used in
+  // the Rates Table; false prorates by this month's Pay Days. Falls back to the flat
+  // "PF per employee" setting when the register carries no Basic(Th)/VDA(Th) columns.
+  const PF_WAGE_CEILING = 25000, PF_RATE = 0.12;
+  function computePF(e, cfg, fullMonth) {
+    const hasTh = e.basicTh !== null && e.basicTh !== undefined && e.vdaTh !== null && e.vdaTh !== undefined && (e.basicTh + e.vdaTh) > 0;
+    if (!hasTh) return { pf: cfg.pf, wage: null, basis: 'flat' };
+    const wage = Math.min(e.basicTh + e.vdaTh, PF_WAGE_CEILING);
+    const sal = e.salCalDays || 0;
+    const days = fullMonth || !sal ? sal : (e.payDays || 0);
+    // PF wage for the days paid never exceeds the ₹25,000 ceiling, so PF never exceeds ₹3,000
+    // (e.g. 27 pay days on a 26-day basis still gives ₹3,000 — as the register deducts it).
+    const pf = sal ? Math.round(Math.min(wage / sal * days, PF_WAGE_CEILING) * PF_RATE) : Math.round(wage * PF_RATE);
+    return { pf, wage, basis: 'rule' };
+  }
+
   function standardGrossFor(e, cfg, monthKey) {
     const empId = String(e.empId).trim();
     const full = EMP_PAY_OVERRIDES[empId];
@@ -3014,7 +2958,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         // contracted ₹2,000 Perf Incentive allowance was being added on top of the
         // register's own ₹2,000 PERF INCEN, inflating "standard" by ₹2,000 and producing a
         // false ₹2,000 "below what's explained" residual).
-        if (/incent/i.test(a.label)) return;
+        if (/incent|retention/i.test(a.label)) return; // retention bonus is paid via PERF INCEN, like an incentive
         if (a.oneTimeMonth) { if (a.oneTimeMonth === monthKey) added += a.value || 0; return; }
         added += resolveOverrideField(a, monthKey);
       });
@@ -3106,8 +3050,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       category: classifySkill(r.designation, r.empId, cfg.project),
       payCategory: classifySkillBase(r.designation, r.empId, cfg.project),
     }));
-    const varianceByEmp = {};
-    (state.varianceRows || []).forEach(v => { varianceByEmp[String(v.empId).trim()] = v; });
 
     // Manpower actual by category. 'Fair Wages' has no designation-based
     // auto-classification (classifySkill never returns it), so its Actual
@@ -3129,14 +3071,49 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 
     // Rates Table — per employee, statutory standard pay, using THIS employee's own category
     // rate, unless a Full Fair Wage / stacked-allowance override applies for their Emp ID.
+    // Replacement on the same post: when two or more employees of the same category are each
+    // paid for only part of the month (no LWP) and at least one of them joined this month, they
+    // are treated as ONE post — the way the team's variance sheet does it (e.g. BHS Pune Oct-26:
+    // Pratik Vanmore 16 days + Nagaraj, joined 20-Oct, 11 days = 27 days on one Helper post
+    // = 1 extra man-day). The earliest joiner holds the post in the Rates Table; the replacement
+    // is listed but not counted, so the Rates Table matches the approved headcount.
+    const replacementOf = {}; // empId -> group
+    (() => {
+      const groups = {};
+      employees.forEach(e => {
+        const sal = e.salCalDays || 0, paid = e.payDays || 0, lwp = e.lwpDays || 0;
+        if (!sal || EMP_PAY_OVERRIDES[String(e.empId).trim()]) return;
+        if (paid >= sal - lwp || lwp > 0) return;
+        const key = (e.payCategory || e.category || '').toLowerCase();
+        (groups[key] = groups[key] || []).push(e);
+      });
+      Object.values(groups).forEach(list => {
+        if (list.length < 2) return;
+        const joinedThisMonth = list.filter(e => { const d = monthKeyFromValue(e.doj), m = monthKeyFromValue(e.month); return d && m && d === m; });
+        if (!joinedThisMonth.length) return;
+        const sorted = [...list].sort((a, b) => (joinedThisMonth.includes(a) ? 1 : 0) - (joinedThisMonth.includes(b) ? 1 : 0));
+        const group = { holder: sorted[0], members: sorted, combinedDays: list.reduce((t, e) => t + (e.payDays || 0), 0), salCalDays: sorted[0].salCalDays };
+        list.forEach(e => { replacementOf[String(e.empId).trim()] = group; });
+      });
+    })();
+    const isReplacementOnly = e => { const g = replacementOf[String(e.empId).trim()]; return !!g && g.holder !== e; };
+
     const ratesRows = employees.map(e => {
       const monthKey = monthKeyFromValue(e.month);
+      if (isReplacementOnly(e)) {
+        const g = replacementOf[String(e.empId).trim()];
+        const pfPaid = computePF(e, cfg, false);
+        return { ...e, stdGross: 0, pf: 0, pfForPayDays: pfPaid.pf, pfBasis: pfPaid.basis, pfWage: pfPaid.wage, ptax: 0, lwf: 0, esi: 0, stdNet: 0,
+          overrideNote: `Replacement for ${g.holder.name} — same post, not counted again in the baseline` };
+      }
       const { gross, note } = standardGrossFor(e, cfg, monthKey);
       const lwf = computeLWF(e, cfg, monthKey);
       const ptax = computePT(e, cfg, monthKey, gross);
       const esi = computeESI(e, cfg, gross);
-      const net = gross - (cfg.pf + ptax + lwf + esi);
-      return { ...e, stdGross: gross, pf: cfg.pf, ptax, lwf, esi, stdNet: net, overrideNote: note };
+      const pfStd = computePF(e, cfg, true);
+      const pfPaid = computePF(e, cfg, false);
+      const net = gross - (pfStd.pf + ptax + lwf + esi);
+      return { ...e, stdGross: gross, pf: pfStd.pf, pfForPayDays: pfPaid.pf, pfBasis: pfStd.basis, pfWage: pfStd.wage, ptax, lwf, esi, stdNet: net, overrideNote: note };
     });
     const ratesTotal = ratesRows.reduce((acc, r) => {
       acc.gross += r.stdGross; acc.pf += r.pf; acc.ptax += r.ptax; acc.lwf += r.lwf; acc.esi += r.esi; acc.net += r.stdNet;
@@ -3157,14 +3134,24 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     // (OT days) × Total Earning(Th)/26 (the "Gross Pay" for that employee's category) for OT —
     // and shown as two separate expandable lines. LWP (from LOP AVAILED) and extra roster days
     // (Pay Days beyond Sal Cal Days) each get their own expandable line too, using the same
-    // Gross Pay/26 × days formula. A Maintenance OT line only appears when the variance file
-    // has an explicit named column for it — the register has no way to tell regular OT days
-    // from maintenance OT days on its own, so any such split (e.g. "5 OT Payable" vs "4
+    // Gross Pay/26 × days formula. The register has no way to tell regular OT days from
+    // maintenance OT days on its own, so any such split (e.g. "5 OT Payable" vs "4
     // Maintenance OT Payable" at a different rate) needs a manual line item — see the "Add a
     // reconciliation line item" control below.
     const reconItems = [];
-    let incentiveTotal = 0, otTotal = 0, otDaysTotal = 0, maintenanceOTTotal = 0, lwpTotal = 0, lwpDaysTotal = 0, rosterTotal = 0, rosterDaysTotal = 0, personalPremiumTotal = 0, joinerTotal = 0, joinerDaysTotal = 0;
-    const incentiveDetails = [], otDetails = [], maintenanceOTNames = [], lwpDetails = [], rosterDetails = [], personalPremiumDetails = [], joinerDetails = [];
+    let nhTotal = 0, nhDaysTotal = 0; const nhDetails = [];
+    const nhOtFor = (e, fallbackBase) => {
+      const days = e.nhDays || 0;
+      if (!days) return 0;
+      // NH OT is paid on minimum wages (Basic(Th) + VDA(Th)) ÷ 26 per day — also for fair-wage staff.
+      const base = (e.basicTh || 0) + (e.vdaTh || 0) || fallbackBase;
+      const amt = Math.round(base / 26 * days);
+      nhTotal += amt; nhDaysTotal += days;
+      nhDetails.push(`${e.name}: ${pad2(days)} NH OT (${fmt(base)}/26×${days}) = ₹${fmt(amt)}`);
+      return amt;
+    };
+    let incentiveTotal = 0, otTotal = 0, otDaysTotal = 0, lwpTotal = 0, lwpDaysTotal = 0, rosterTotal = 0, rosterDaysTotal = 0, personalPremiumTotal = 0, joinerTotal = 0, joinerDaysTotal = 0;
+    const incentiveDetails = [], otDetails = [], lwpDetails = [], rosterDetails = [], personalPremiumDetails = [], joinerDetails = [];
     employees.forEach(e => {
       // A Full Fair Wage override employee's "standard" is their fixed Basic/VDA/HRA/other-
       // allowance package ONLY (standardGrossFor excludes any incentive-labeled component
@@ -3191,7 +3178,8 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           rosterDaysTotal += fwRosterDays;
           rosterDetails.push(`${e.name}: ${pad2(fwRosterDays)} Days extra as per roster (${fmt(fwStdGross)}/${fwSalCalDays}×${fwRosterDays}) = ₹${fmt(fwRosterAmount)}`);
         }
-        const fwExplainedGross = fwStdGross + fwIncentive + fwRosterAmount;
+        const fwNh = nhOtFor(e, fwStdGross);
+        const fwExplainedGross = fwStdGross + fwIncentive + fwRosterAmount + fwNh;
         const fwResidual = e.gross - fwExplainedGross;
         if (Math.abs(fwResidual) >= 1) {
           personalPremiumTotal += fwResidual;
@@ -3209,7 +3197,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // employee's category, exactly what the register itself divides by 26) when present;
       // fall back to the computed standard gross otherwise.
       const grossPay = e.stdGrossTh || stdGross;
-      const v = varianceByEmp[String(e.empId).trim()];
 
       // Per-day divisor for OT/LWP/roster: Site Incharge always uses a fixed 26, since their
       // pay cycle is treated as a flat 26-day month regardless of the calendar; everyone else
@@ -3250,11 +3237,9 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       otDaysTotal += otDays;
       // A Site Incharge's OT is always worked as maintenance cover (per this project's rules),
       // so it's labeled distinctly from regular OT rather than lumped in under the same term.
+      const nhAmount = nhOtFor(e, grossPay);
       if (otAmount) otDetails.push(`${e.name}: ${pad2(otDays)} ${isSiteIncharge ? 'Fix OT (for Maintenance) Payable' : 'OT Payable'} (${fmt(grossPay)}/${otDivisor}×${otDays}) = ₹${fmt(otAmount)}`);
 
-      const maintenanceOT = v ? (v.maintenanceOT || 0) : 0;
-      maintenanceOTTotal += maintenanceOT;
-      if (maintenanceOT) maintenanceOTNames.push(`${e.name} (₹${fmt(maintenanceOT)})`);
 
       const lwpDays = e.lwpDays || 0;
       const lwpAmount = lwpDays ? Math.round(grossPay / divisor * lwpDays) : 0;
@@ -3287,7 +3272,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // Date of Joining 17-Aug-2026 show Pay Days 15 of 31, LOP AVAILED 0 (proration isn't
       // logged as LWP), and their actual Gross matches Standard × 15/31 exactly.
       let joinerAmount = 0, joinerDaysThisEmp = 0;
-      if (rosterDays < 0) {
+      if (rosterDays < 0 && !replacementOf[String(e.empId).trim()]) {
         const dojMonthKey = monthKeyFromValue(e.doj);
         if (dojMonthKey && monthKey && dojMonthKey === monthKey) {
           joinerDaysThisEmp = -rosterDays;
@@ -3303,13 +3288,36 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       // mid-month joining proration) is added and LWP is taken back out. Whatever's left
       // over — plus or minus — is genuinely unexplained and gets called out per employee
       // below, so nothing is silently absorbed.
-      const explainedGross = stdGross + incentive + otAmount + maintenanceOT - lwpAmount + (rosterDays > 0 ? rosterAmount : 0) + joinerAmount;
+      // Replacement on the same post: the group's combined days are compared with one post's
+      // Sal Cal Days (handled once, on the post holder); each member's own pay is explained by
+      // the days they were paid, so nothing is counted twice.
+      const grp = replacementOf[String(e.empId).trim()];
+      let replStd = null;
+      if (grp) {
+        replStd = Math.round(grossPay / divisor * (e.payDays || 0));
+        if (grp.holder === e) {
+          const extra = grp.combinedDays - (grp.salCalDays || divisor);
+          const names = grp.members.map(m => `${m.name} ${m.payDays} days${m === e ? '' : ` (joined ${fmtDate(m.doj)})`}`).join(' + ');
+          if (extra > 0) {
+            const amt = Math.round(grossPay / divisor * extra);
+            rosterTotal += amt; rosterDaysTotal += extra;
+            rosterDetails.push(`Replacement on one ${e.payCategory || e.category || ''} post: ${names} = ${grp.combinedDays} days vs ${grp.salCalDays || divisor} → ${pad2(extra)} extra (${fmt(grossPay)}/${divisor}×${extra}) = ₹${fmt(amt)}`);
+          } else if (extra < 0) {
+            const amt = Math.round(grossPay / divisor * extra);
+            joinerTotal += amt; joinerDaysTotal += -extra;
+            joinerDetails.push(`Replacement on one ${e.payCategory || e.category || ''} post: ${names} = ${grp.combinedDays} days vs ${grp.salCalDays || divisor} → ${-extra} days short (${fmt(grossPay)}/${divisor}×${-extra}) = -₹${fmt(-amt)}`);
+          }
+        }
+      }
+      const explainedGross = grp
+        ? replStd + incentive + otAmount + nhAmount
+        : stdGross + incentive + otAmount + nhAmount - lwpAmount + (rosterDays > 0 ? rosterAmount : 0) + joinerAmount;
       const residual = e.gross - explainedGross;
       if (Math.abs(residual) >= 1) {
         personalPremiumTotal += residual;
         const direction = residual > 0 ? 'above' : 'below';
         personalPremiumDetails.push(
-          `${e.name}: Actual pay ₹${fmt(e.gross)} vs Standard ₹${fmt(stdGross)} + Incentive ₹${fmt(incentive)} + OT ₹${fmt(otAmount)} + Maintenance OT ₹${fmt(maintenanceOT)} − LWP ₹${fmt(lwpAmount)} + Roster ₹${fmt(rosterDays > 0 ? rosterAmount : 0)} = ₹${fmt(explainedGross)} — ₹${fmt(Math.abs(residual))} ${direction} what's explained. Could be a personal rate/allowance for this employee, or a data mismatch (e.g. LWP/OT days on the register not matching what was actually paid) — verify with payroll.`
+          `${e.name}: Actual pay ₹${fmt(e.gross)} vs Standard ₹${fmt(stdGross)} + Incentive ₹${fmt(incentive)} + OT ₹${fmt(otAmount)} − LWP ₹${fmt(lwpAmount)} + Roster ₹${fmt(rosterDays > 0 ? rosterAmount : 0)} = ₹${fmt(explainedGross)} — ₹${fmt(Math.abs(residual))} ${direction} what's explained. Could be a personal rate/allowance for this employee, or a data mismatch (e.g. LWP/OT days on the register not matching what was actually paid) — verify with payroll.`
         );
       }
     });
@@ -3324,13 +3332,39 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     // A component the register export doesn't carry at all (idx < 0, actual* === null)
     // is skipped rather than treated as a ₹0 actual, so a missing column never manufactures
     // a false variance.
+    // PF on actual Pay Days under the revised rule (12% of Basic(Th)+VDA(Th), max ₹25,000,
+    // ÷ Sal Cal Days × Pay Days). The change versus full-month PF is folded into the Net of the
+    // line that caused it — extra roster days, LWP, or joining/leaving part-way — the same way
+    // the team's variance sheet shows it (e.g. "Extra days — Unskilled: Gross 8,400, Net 7,392").
+    // Only a PF change that can't be tied to one of those lines gets a row of its own.
+    const pfAdj = { roster: 0, lwp: 0, joiner: 0, other: 0 };
+    const pfAdjDetails = { roster: [], lwp: [], joiner: [], other: [] };
+    employees.forEach(e => {
+      const row = ratesRowByEmp[String(e.empId).trim()];
+      if (!row || row.pfBasis !== 'rule') return;
+      const saving = row.pf - row.pfForPayDays; // +ve = less PF deducted than full month
+      if (Math.abs(saving) < 1) return;
+      const sal = e.salCalDays || 0, paid = e.payDays || 0, lwp = e.lwpDays || 0;
+      const grpB = replacementOf[String(e.empId).trim()];
+      const bucket = grpB ? (grpB.combinedDays > (grpB.salCalDays || sal) ? 'roster' : 'joiner')
+        : (paid > sal ? 'roster' : (lwp > 0 ? 'lwp' : (paid < sal ? 'joiner' : 'other')));
+      pfAdj[bucket] += saving;
+      pfAdjDetails[bucket].push(`${e.name}: PF ₹${fmt(row.pfWage)} × 12% ÷ ${sal} × ${paid} = ₹${fmt(row.pfForPayDays)} vs ₹${fmt(row.pf)} full month (${saving > 0 ? 'less' : 'more'} PF ₹${fmt(Math.abs(saving))})`);
+    });
+    const pfNote = (k) => pfAdjDetails[k].length ? [`PF on actual pay days included in Net (${pfAdj[k] > 0 ? '+' : '−'}₹${fmt(Math.abs(pfAdj[k]))}):`, ...pfAdjDetails[k].map(d => '  ' + d)] : [];
+    if (Math.abs(pfAdj.other) >= 1) reconItems.push({
+      label: `PF on actual Pay Days (revised PF rule)`,
+      gross: 0, net: pfAdj.other,
+      details: pfAdjDetails.other,
+    });
+
     let statutoryDiffTotal = 0;
     const statutoryDiffDetails = [];
     employees.forEach(e => {
       const row = ratesRowByEmp[String(e.empId).trim()];
       if (!row) return;
       const checks = [
-        { label: 'PF', actual: e.actualPF, std: row.pf },
+        { label: 'PF', actual: e.actualPF, std: row.pfBasis === 'rule' ? row.pfForPayDays : row.pf },
         { label: 'Ptax', actual: e.actualPtax, std: row.ptax },
         { label: 'ESI', actual: e.actualEsi, std: row.esi },
         { label: 'LWF', actual: e.actualLwf, std: row.lwf },
@@ -3366,25 +3400,30 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       gross: otTotal, net: otTotal,
       details: otDetails,
     });
-    if (maintenanceOTTotal !== 0) reconItems.push({
-      label: `Maintenance OT as per Variance file`,
-      gross: maintenanceOTTotal, net: maintenanceOTTotal,
-      details: maintenanceOTNames,
+    // A PF change whose own line has no gross amount (e.g. pay days short but no LWP amount)
+    // still needs showing, so it moves to the stand-alone PF row.
+    [['lwp', lwpTotal], ['roster', rosterTotal], ['joiner', joinerTotal]].forEach(([k, g]) => {
+      if (g === 0 && Math.abs(pfAdj[k]) >= 1) reconItems.push({ label: `PF on actual Pay Days (revised PF rule)`, gross: 0, net: pfAdj[k], details: pfAdjDetails[k] });
+    });
+    if (nhTotal !== 0) reconItems.push({
+      label: `${pad2(nhDaysTotal)} NH OT (national holiday, on minimum wages) as per Salary Register`,
+      gross: nhTotal, net: nhTotal,
+      details: nhDetails,
     });
     if (lwpTotal !== 0) reconItems.push({
       label: `${pad2(lwpDaysTotal)} LWP (Loss of Pay) as per Salary Register`,
-      gross: lwpTotal, net: lwpTotal,
-      details: lwpDetails,
+      gross: lwpTotal, net: lwpTotal + pfAdj.lwp,
+      details: [...lwpDetails, ...pfNote('lwp')],
     });
     if (rosterTotal !== 0) reconItems.push({
       label: `${pad2(rosterDaysTotal)} Extra man days due to roster (as per Salary Register)`,
-      gross: rosterTotal, net: rosterTotal,
-      details: rosterDetails,
+      gross: rosterTotal, net: rosterTotal + pfAdj.roster,
+      details: [...rosterDetails, ...pfNote('roster')],
     });
     if (joinerTotal !== 0) reconItems.push({
       label: `${pad2(joinerDaysTotal)} Days before joining this month — new joiner proration (as per Salary Register)`,
-      gross: joinerTotal, net: joinerTotal,
-      details: joinerDetails,
+      gross: joinerTotal, net: joinerTotal + pfAdj.joiner,
+      details: [...joinerDetails, ...pfNote('joiner')],
     });
     if (Math.abs(personalPremiumTotal) >= 1) reconItems.push({
       label: `Unexplained pay difference — needs review (${personalPremiumDetails.length} employee${personalPremiumDetails.length === 1 ? '' : 's'})`,
@@ -3393,23 +3432,23 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     });
 
     // Manually-entered line items (see the "Add a reconciliation line item" control) — for
-    // anything a variance file only describes in free-text remarks, which can't be parsed
-    // reliably. These are entered by whoever prepares the baseline, after reading the remarks.
+    // anything the salary register alone can't explain (approved incentives, arrears,
+    // recoveries). These are entered by whoever prepares the baseline.
     manualReconItems.forEach(m => reconItems.push({ label: m.label, gross: m.gross, net: m.net }));
+    // Rows whose comparison is zero (both Gross and Net under ₹1) are not shown.
+    for (let i = reconItems.length - 1; i >= 0; i--) {
+      if (Math.abs(reconItems[i].gross || 0) < 1 && Math.abs(reconItems[i].net || 0) < 1) reconItems.splice(i, 1);
+    }
 
     const reconGrossSum = reconItems.reduce((s, i) => s + i.gross, 0);
     const reconNetSum = reconItems.reduce((s, i) => s + i.net, 0);
     const finalGross = diffGross + reconGrossSum;
     const finalNet = diffNet + reconNetSum;
 
-    const varianceRemarks = employees
-      .map(e => ({ name: e.name, empId: e.empId, remarks: (varianceByEmp[String(e.empId).trim()] || {}).remarks || '' }))
-      .filter(x => x.remarks);
-
     return {
       cfg, employees, actualByCat, rateRows, ratesRows, ratesTotal,
       registerGross, registerNet, diffGross, diffNet,
-      reconItems, reconGrossSum, reconNetSum, finalGross, finalNet, monthLabel, varianceRemarks,
+      reconItems, reconGrossSum, reconNetSum, finalGross, finalNet, monthLabel,
     };
   }
 
@@ -3472,7 +3511,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     enableRowSelect('tblRate');
 
     // Rates table (per employee)
-    let rHtml = `<thead><tr><th>Emp Code</th><th>Employee</th><th>Category</th><th>DOJ</th><th class="num">Gross</th><th class="num">PF</th><th class="num">Ptax</th><th class="num">LWF</th><th class="num">ESI</th><th class="num">Net</th></tr></thead><tbody>`;
+    let rHtml = `<thead><tr><th>Emp Code</th><th>Employee</th><th>Category</th><th>DOJ</th><th class="num">Gross</th><th class="num" title="12% of Basic(Th)+VDA(Th), capped at ₹25,000, ÷ Sal Cal Days × Pay Days">PF</th><th class="num">Ptax</th><th class="num">LWF</th><th class="num">ESI</th><th class="num">Net</th></tr></thead><tbody>`;
     r.ratesRows.forEach(row => {
       const nameCell = row.overrideNote
         ? `<td title="${row.overrideNote.replace(/"/g, '&quot;')}">${row.name} <span style="color:var(--gold);cursor:help;">✦</span></td>`
@@ -3510,17 +3549,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         btn.textContent = open ? '+' : '−';
       });
     });
-
-    // Variance remarks reference panel — read-only, for the human doing the reconciliation.
-    if (r.varianceRemarks && r.varianceRemarks.length) {
-      $('remarksCard').style.display = 'block';
-      $('remarksList').innerHTML = r.varianceRemarks.map(x =>
-        `<div style="padding:6px 0; border-bottom:1px solid var(--border);"><b>${x.name}</b> <span style="color:var(--muted);">(${x.empId})</span> — ${x.remarks}</div>`
-      ).join('');
-    } else {
-      $('remarksCard').style.display = 'none';
-      $('remarksList').innerHTML = '';
-    }
 
     renderManualReconList();
 
